@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @db.VarChar(120)
+  totalStock Int
+  soldStock  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("products")
+}
+
+model ReservationItem {
+  id            String                @id @default(uuid()) @db.Uuid
+  reservationId String                @db.Uuid
+  userId        String                @db.Uuid
+  productId     String                @db.Uuid
+  quantity      Int
+  status        ReservationItemStatus @default(RESERVED)
+  expiresAt     DateTime
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  @@index([reservationId, userId, status])
+  @@index([status, expiresAt])
+  @@map("reservation_items")
+}
+
+model Order {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @db.Uuid
+  reservationId String      @db.Uuid
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String @id @default(uuid()) @db.Uuid
+  productId String @db.Uuid
+  quantity  Int
+  orderId   String @db.Uuid
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}
+
+enum ReservationItemStatus {
+  RESERVED
+  CANCELLED
+  EXPIRED
+  CHECKED_OUT
+}

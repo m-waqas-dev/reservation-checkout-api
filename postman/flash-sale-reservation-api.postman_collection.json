@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Flash Sale Reservation API",
+    "_postman_id": "758a1cc9-fb7d-4b20-a328-26cd43684cc4",
+    "description": "Postman collection for the Node.js flash sale reservation API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "productId", "value": "" },
+    { "key": "reservationId", "value": "" },
+    { "key": "userId", "value": "11111111-1111-4111-8111-111111111111" }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Flash Deal Headphones\",\n  \"totalStock\": 200\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "Product Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "{{productId}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "Reserve Cart",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservations",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "reservations"]
+        }
+      }
+    },
+    {
+      "name": "Checkout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"reservationId\": \"{{reservationId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/checkout",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "checkout"]
+        }
+      }
+    },
+    {
+      "name": "Cancel Reservation",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservations/{{reservationId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "reservations", "{{reservationId}}"]
+        }
+      }
+    }
+  ]
+}
